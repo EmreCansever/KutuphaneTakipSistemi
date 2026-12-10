@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KutuphaneTakip.Entities", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KutuphaneTakip.DataAccess", "KutuphaneTakip.DataAccess\KutuphaneTakip.DataAccess.csproj", "{7C1E2D01-3A4B-4C5D-8E6F-000000000002}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KutuphaneTakip.Business", "KutuphaneTakip.Business\KutuphaneTakip.Business.csproj", "{7C1E2D01-3A4B-4C5D-8E6F-000000000003}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{7C1E2D01-3A4B-4C5D-8E6F-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7C1E2D01-3A4B-4C5D-8E6F-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7C1E2D01-3A4B-4C5D-8E6F-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C1E2D01-3A4B-4C5D-8E6F-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C1E2D01-3A4B-4C5D-8E6F-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C1E2D01-3A4B-4C5D-8E6F-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C1E2D01-3A4B-4C5D-8E6F-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
