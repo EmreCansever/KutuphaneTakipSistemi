@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>KutuphaneTakip.Business</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KutuphaneTakip.DataAccess\KutuphaneTakip.DataAccess.csproj" />
+    <ProjectReference Include="..\KutuphaneTakip.Entities\KutuphaneTakip.Entities.csproj" />
+  </ItemGroup>
+
+</Project>
