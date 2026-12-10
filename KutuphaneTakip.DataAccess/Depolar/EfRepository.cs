@@ -1,0 +1,55 @@
+using System.Linq.Expressions;
+using KutuphaneTakip.DataAccess.Baglam;
+using KutuphaneTakip.Entities.Ortak;
+using Microsoft.EntityFrameworkCore;
+
+namespace KutuphaneTakip.DataAccess.Depolar
+{
+    /// <summary>
+    /// IRepository'nin EF Core ile genel (generic) uygulaması. Her değişiklik hemen kaydedilir.
+    /// Özel sorgular gerektiren varlıklar bu sınıftan türetilir (kalıtım + virtual metotlar).
+    /// </summary>
+    public class EfRepository<T> : IRepository<T> where T : BaseEntity
+    {
+        protected readonly KutuphaneDbContext Baglam;
+        protected readonly DbSet<T> Tablo;
+
+        public EfRepository(KutuphaneDbContext baglam)
+        {
+            Baglam = baglam;
+            Tablo = baglam.Set<T>();
+        }
+
+        /// <summary>Alt sınıflar ilişkili tabloları (Include) eklemek için geçersiz kılabilir.</summary>
+        protected virtual IQueryable<T> Sorgu() => Tablo;
+
+        public virtual List<T> TumunuGetir() => Sorgu().ToList();
+
+        public List<T> Bul(Expression<Func<T, bool>> kosul) => Sorgu().Where(kosul).ToList();
+
+        public virtual T? IdIleGetir(int id) => Sorgu().FirstOrDefault(x => x.Id == id);
+
+        public bool VarMi(Expression<Func<T, bool>> kosul) => Tablo.Any(kosul);
+
+        public int Say(Expression<Func<T, bool>>? kosul = null) => kosul == null ? Tablo.Count() : Tablo.Count(kosul);
+
+        public void Ekle(T varlik)
+        {
+            Tablo.Add(varlik);
+            Baglam.SaveChanges();
+        }
+
+        public void Guncelle(T varlik)
+        {
+            if (Baglam.Entry(varlik).State == EntityState.Detached)
+                Tablo.Update(varlik);
+            Baglam.SaveChanges();
+        }
+
+        public void Sil(T varlik)
+        {
+            Tablo.Remove(varlik);
+            Baglam.SaveChanges();
+        }
+    }
+}
