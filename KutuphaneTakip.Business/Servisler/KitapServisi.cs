@@ -57,6 +57,9 @@ namespace KutuphaneTakip.Business.Servisler
             kitaplar.Guncelle(kitap);
         }
 
+        /// <summary>Düzenleme penceresi iptal edildiğinde nesnedeki kaydedilmemiş değişiklikleri geri alır.</summary>
+        public void GeriAl(Kitap kitap) => kitaplar.DegisiklikleriGeriAl(kitap);
+
         public void Sil(int id)
         {
             Kitap kitap = kitaplar.IdIleGetir(id) ?? throw new IsKuraliHatasi("Kitap bulunamadı.");

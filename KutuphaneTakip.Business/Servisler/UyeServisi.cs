@@ -67,6 +67,9 @@ namespace KutuphaneTakip.Business.Servisler
             uyeler.Guncelle(uye);
         }
 
+        /// <summary>Düzenleme penceresi iptal edildiğinde nesnedeki kaydedilmemiş değişiklikleri geri alır.</summary>
+        public void GeriAl(Uye uye) => uyeler.DegisiklikleriGeriAl(uye);
+
         /// <summary>
         /// Ödünç geçmişi olmayan üye silinir; geçmişi olan üye silinmez, pasif yapılır (kayıtlar korunur).
         /// </summary>

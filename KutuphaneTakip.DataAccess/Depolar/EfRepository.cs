@@ -36,20 +36,52 @@ namespace KutuphaneTakip.DataAccess.Depolar
         public void Ekle(T varlik)
         {
             Tablo.Add(varlik);
-            Baglam.SaveChanges();
+            Kaydet(varlik);
         }
 
         public void Guncelle(T varlik)
         {
             if (Baglam.Entry(varlik).State == EntityState.Detached)
                 Tablo.Update(varlik);
-            Baglam.SaveChanges();
+            Kaydet(varlik);
         }
 
         public void Sil(T varlik)
         {
             Tablo.Remove(varlik);
-            Baglam.SaveChanges();
+            Kaydet(varlik);
+        }
+
+        public void DegisiklikleriGeriAl(T varlik)
+        {
+            var giris = Baglam.Entry(varlik);
+            switch (giris.State)
+            {
+                case EntityState.Added:
+                    giris.State = EntityState.Detached;
+                    break;
+                case EntityState.Modified:
+                case EntityState.Deleted:
+                    giris.Reload();
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Değişiklikleri kaydeder; veritabanı hatasında değişiklik geri alınır ki
+        /// başarısız kayıt bir sonraki işlemde tekrar denenmesin.
+        /// </summary>
+        private void Kaydet(T varlik)
+        {
+            try
+            {
+                Baglam.SaveChanges();
+            }
+            catch (DbUpdateException ex)
+            {
+                DegisiklikleriGeriAl(varlik);
+                throw new InvalidOperationException("Kayıt veritabanına yazılamadı: " + (ex.InnerException?.Message ?? ex.Message), ex);
+            }
         }
     }
 }

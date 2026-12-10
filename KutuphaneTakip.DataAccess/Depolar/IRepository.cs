@@ -14,5 +14,8 @@ namespace KutuphaneTakip.DataAccess.Depolar
         void Ekle(T varlik);
         void Guncelle(T varlik);
         void Sil(T varlik);
+
+        /// <summary>Kaydedilmemiş değişiklikleri geri alır (form iptal edildiğinde / kayıt başarısız olduğunda).</summary>
+        void DegisiklikleriGeriAl(T varlik);
     }
 }
