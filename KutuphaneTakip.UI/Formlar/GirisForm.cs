@@ -21,7 +21,7 @@ namespace KutuphaneTakip.UI.Formlar
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(420, 290);
+            FormBoyutu.Ayarla(this, 400, 240);
 
             var layout = new LayoutControl { Dock = DockStyle.Fill };
             Controls.Add(layout);

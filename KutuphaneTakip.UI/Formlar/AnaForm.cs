@@ -58,6 +58,7 @@ namespace KutuphaneTakip.UI.Formlar
         private void ModulleriTanimla()
         {
             modulFabrikalari["Gösterge Paneli"] = () => new GostergePaneliModulu(uygulama);
+            modulFabrikalari["Kitaplar"] = () => new KitaplarModulu(uygulama);
         }
 
         private void RibbonOlustur()
