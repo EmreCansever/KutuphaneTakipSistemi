@@ -27,18 +27,30 @@ namespace KutuphaneTakip.UI.Yardimcilar
         /// <summary>Sütun başlıklarını ve görünürlüğünü ayarlar; listede olmayan sütunlar gizlenir.</summary>
         public static void Sutunlar(GridView gorunum, params (string Alan, string Baslik)[] sutunlar)
         {
-            gorunum.PopulateColumns();
-            foreach (DevExpress.XtraGrid.Columns.GridColumn kolon in gorunum.Columns)
-                kolon.Visible = false;
-            int sira = 0;
-            foreach (var (alan, baslik) in sutunlar)
+            gorunum.BeginUpdate();
+            try
             {
-                var kolon = gorunum.Columns.ColumnByFieldName(alan);
-                if (kolon == null)
-                    continue;
-                kolon.Caption = baslik;
-                kolon.Visible = true;
-                kolon.VisibleIndex = sira++;
+                gorunum.PopulateColumns();
+                foreach (DevExpress.XtraGrid.Columns.GridColumn kolon in gorunum.Columns)
+                    kolon.Visible = false;
+
+                // Sıra sondan başa doğru her sütunu en başa (0) koyarak verilir; böylece
+                // görünür sütunların ara indeksleri birbirini kaydırmaz.
+                var gorunenler = new List<DevExpress.XtraGrid.Columns.GridColumn>();
+                foreach (var (alan, baslik) in sutunlar)
+                {
+                    var kolon = gorunum.Columns.ColumnByFieldName(alan);
+                    if (kolon == null)
+                        continue;
+                    kolon.Caption = baslik;
+                    gorunenler.Add(kolon);
+                }
+                for (int i = gorunenler.Count - 1; i >= 0; i--)
+                    gorunenler[i].VisibleIndex = 0;
+            }
+            finally
+            {
+                gorunum.EndUpdate();
             }
             gorunum.BestFitColumns();
         }
