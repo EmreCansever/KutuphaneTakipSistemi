@@ -29,7 +29,20 @@ namespace KutuphaneTakip.Business.Servisler
             this.kitapBaglantisi = kitapBaglantisi;
         }
 
+        public string VarlikAdi => varlikAdi;
+
         public List<T> Listele() => depo.TumunuGetir().OrderBy(adSecici).ToList();
+
+        /// <summary>Her tanım kaydının kaç kitapta kullanıldığını döndürür (Id → kitap sayısı).</summary>
+        public Dictionary<int, int> KitapSayilari() =>
+            kitaplar.TumunuGetir()
+                .Select(kitapBaglantisi)
+                .Where(id => id != null)
+                .GroupBy(id => id!.Value)
+                .ToDictionary(g => g.Key, g => g.Count());
+
+        /// <summary>Kaydedilemeyen değişiklikleri bellekteki nesneden geri alır.</summary>
+        public void GeriAl(T varlik) => depo.DegisiklikleriGeriAl(varlik);
 
         public void Kaydet(T varlik)
         {
