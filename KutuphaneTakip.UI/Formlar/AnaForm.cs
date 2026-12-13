@@ -62,6 +62,7 @@ namespace KutuphaneTakip.UI.Formlar
             modulFabrikalari["Üyeler"] = () => new UyelerModulu(uygulama);
             modulFabrikalari["Ödünç İşlemleri"] = () => new OduncModulu(uygulama);
             modulFabrikalari["Tanımlar"] = () => new TanimlarModulu(uygulama);
+            modulFabrikalari["Yapay Zekâ"] = () => new YapayZekaModulu(uygulama);
         }
 
         private void RibbonOlustur()

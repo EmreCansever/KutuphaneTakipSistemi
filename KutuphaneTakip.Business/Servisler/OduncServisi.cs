@@ -39,6 +39,12 @@ namespace KutuphaneTakip.Business.Servisler
 
         public Odunc? Getir(int id) => oduncler.IdIleGetir(id);
 
+        /// <summary>Tüm ödünç kayıtları (kitap, kategori ve üye bilgisiyle) — yapay zekâ modellerinin eğitim verisi.</summary>
+        public List<Odunc> TumKayitlar() => oduncler.TumunuGetir();
+
+        /// <summary>Henüz iade edilmemiş ödünç kayıtları (risk tahmini için).</summary>
+        public List<Odunc> AktifKayitlar() => oduncler.AktifOduncler();
+
         /// <summary>Ödünç vermeden önce kuralları kontrol eder; sorun yoksa boş liste döner (arayüz uyarı göstermek için kullanır).</summary>
         public List<string> OduncVerilebilirMi(int kitapId, int uyeId)
         {
