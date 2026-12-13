@@ -40,7 +40,8 @@ namespace KutuphaneTakip.AI
             // 1) %80 ile eğit, ayrılmış %20 üzerinde ölç
             ITransformer degerlendirmeModeli = pipeline.Fit(bolme.TrainSet);
             var olcum = Ml.BinaryClassification.Evaluate(degerlendirmeModeli.Transform(bolme.TestSet), labelColumnName: nameof(GecikmeGirdisi.Label));
-            long testSayisi = bolme.TestSet.GetRowCount() ?? 0;
+            // Bölünmüş veri görünümü satır sayısını önceden bilmez; etiket sütunu sayılarak bulunur
+            int testSayisi = Ml.Data.CreateEnumerable<GecikmeGirdisi>(bolme.TestSet, reuseRowObject: true).Count();
 
             // 2) Son modeli tüm verilerle eğit ve kaydet
             Model = pipeline.Fit(tumu);
@@ -48,7 +49,7 @@ namespace KutuphaneTakip.AI
             ModelHazir();
             Kaydet();
 
-            SonOlcutler = new ModelOlcutleri(Ad, veri.Count - (int)testSayisi, (int)testSayisi,
+            SonOlcutler = new ModelOlcutleri(Ad, veri.Count - testSayisi, testSayisi,
                 new Dictionary<string, double>
                 {
                     ["AUC"] = olcum.AreaUnderRocCurve,

@@ -35,16 +35,20 @@ namespace KutuphaneTakip.AI
 
             Egit(egitimKumesi);
             var kitapIdleri = tumu.Select(e => (int)e.KitapId).Distinct().ToList();
-            var populerlik = tumu.GroupBy(e => (int)e.KitapId).ToDictionary(g => g.Key, g => g.Count());
-            int isabet = 0, populerIsabet = 0;
+            var populerlik = egitimKumesi.GroupBy(e => (int)e.KitapId).ToDictionary(g => g.Key, g => g.Count());
+            Dictionary<int, string> kitapKategori = KitapKategorileri(oduncGecmisi);
+            int isabet = 0, populerIsabet = 0, hibritIsabet = 0;
             foreach (var (uyeId, hedefKitap) in sonOkunanlar)
             {
                 var okunan = egitimKumesi.Where(e => e.UyeId == uyeId).Select(e => (int)e.KitapId).ToHashSet();
                 var adaylar = kitapIdleri.Where(k => !okunan.Contains(k)).ToList();
-                if (adaylar.OrderByDescending(k => Puanla(uyeId, k)).Take(DegerlendirmeListesiBoyu).Contains(hedefKitap))
+                if (IlkN(adaylar, k => Puanla(uyeId, k)).Contains(hedefKitap))
                     isabet++;
-                if (adaylar.OrderByDescending(k => populerlik.GetValueOrDefault(k)).Take(DegerlendirmeListesiBoyu).Contains(hedefKitap))
+                if (IlkN(adaylar, k => populerlik.GetValueOrDefault(k)).Contains(hedefKitap))
                     populerIsabet++;
+                Dictionary<int, float> hibrit = HibritPuanlar(uyeId, adaylar, okunan, kitapKategori, populerlik);
+                if (IlkN(adaylar, k => hibrit[k]).Contains(hedefKitap))
+                    hibritIsabet++;
             }
 
             // Son model tüm verilerle eğitilir
@@ -55,8 +59,9 @@ namespace KutuphaneTakip.AI
             SonOlcutler = new ModelOlcutleri(Ad, egitimKumesi.Count, sonOkunanlar.Count,
                 new Dictionary<string, double>
                 {
-                    ["HitRate@10"] = (double)isabet / testSayisi,
-                    ["HitRate@10 (sadece popülerlik)"] = (double)populerIsabet / testSayisi
+                    ["HitRate@10 (hibrit — kullanılan)"] = (double)hibritIsabet / testSayisi,
+                    ["HitRate@10 (yalnız Matrix Factorization)"] = (double)isabet / testSayisi,
+                    ["HitRate@10 (yalnız popülerlik)"] = (double)populerIsabet / testSayisi
                 }, DateTime.Now);
             return SonOlcutler;
         }
@@ -112,25 +117,63 @@ namespace KutuphaneTakip.AI
 
             var adaylar = kitaplar.Where(k => !okunanlar.Contains(k.Id) && k.MevcutAdet > 0).ToList();
             bool sogukBaslangic = !HazirMi || okunanlar.Count < 2;
+            Dictionary<int, float> puanlar = sogukBaslangic
+                ? adaylar.ToDictionary(k => k.Id, k => populerlik.GetValueOrDefault(k.Id) / azamiPopulerlik)
+                : HibritPuanlar(uye.Id, adaylar.Select(k => k.Id).ToList(), okunanlar, KitapKategorileri(oduncGecmisi), populerlik);
 
             return adaylar
                 .Select(k =>
                 {
-                    float puan = sogukBaslangic
-                        ? populerlik.GetValueOrDefault(k.Id) / azamiPopulerlik
-                        : Puanla(uye.Id, k.Id);
                     string kategori = k.Kategori?.Ad ?? "";
                     string neden = sogukBaslangic
                         ? "Kütüphanede en çok okunan kitaplardan (yeni üye: popülerlik önerisi)"
                         : favoriKategoriler.Contains(kategori)
                             ? $"Sık okuduğunuz \"{kategori}\" kategorisinde; benzer okuyucular tarafından seçildi"
                             : "Sizinle benzer kitapları okuyan üyeler bu kitabı da okudu";
-                    return new KitapOnerisi(k.Id, k.Ad, k.Yazar?.AdSoyad ?? "", kategori, puan, neden);
+                    return new KitapOnerisi(k.Id, k.Ad, k.Yazar?.AdSoyad ?? "", kategori, puanlar[k.Id], neden);
                 })
                 .OrderByDescending(o => o.Puan)
                 .Take(adet)
                 .ToList();
         }
+
+        /// <summary>
+        /// Hibrit puan = 0,5 × Matrix Factorization puanı + 0,3 × üyenin kategori eğilimi + 0,2 × popülerlik.
+        /// Her bileşen aday kitaplar içinde 0–1 aralığına ölçeklenir. Ağırlıklar eğitimden önce sabitlenmiştir;
+        /// başarı, ayrılan test kitapları üzerinde üç yöntem için ayrı ayrı raporlanır.
+        /// </summary>
+        private Dictionary<int, float> HibritPuanlar(int uyeId, IReadOnlyList<int> adaylar, IEnumerable<int> okunanKitaplar,
+            IReadOnlyDictionary<int, string> kitapKategori, IReadOnlyDictionary<int, int> populerlik)
+        {
+            var profil = okunanKitaplar
+                .GroupBy(k => kitapKategori.GetValueOrDefault(k, ""))
+                .ToDictionary(g => g.Key, g => (float)g.Count());
+            float azamiProfil = Math.Max(1f, profil.Values.DefaultIfEmpty(1f).Max());
+
+            Dictionary<int, float> mf = Olcekle(adaylar.ToDictionary(k => k, k => Puanla(uyeId, k)));
+            Dictionary<int, float> pop = Olcekle(adaylar.ToDictionary(k => k, k => (float)populerlik.GetValueOrDefault(k)));
+            return adaylar.ToDictionary(k => k, k =>
+                0.5f * mf[k] +
+                0.3f * profil.GetValueOrDefault(kitapKategori.GetValueOrDefault(k, "")) / azamiProfil +
+                0.2f * pop[k]);
+        }
+
+        private static Dictionary<int, float> Olcekle(Dictionary<int, float> degerler)
+        {
+            if (degerler.Count == 0)
+                return degerler;
+            float min = degerler.Values.Min(), max = degerler.Values.Max();
+            float aralik = max - min;
+            return degerler.ToDictionary(x => x.Key, x => aralik <= 0 ? 0f : (x.Value - min) / aralik);
+        }
+
+        private static List<int> IlkN(IEnumerable<int> adaylar, Func<int, float> puan) =>
+            adaylar.OrderByDescending(puan).Take(DegerlendirmeListesiBoyu).ToList();
+
+        private static Dictionary<int, string> KitapKategorileri(IEnumerable<Odunc> oduncler) =>
+            oduncler.Where(o => o.Kitap != null)
+                .GroupBy(o => o.KitapId)
+                .ToDictionary(g => g.Key, g => g.First().Kitap!.Kategori?.Ad ?? "");
 
         private static List<UyeKitapEtkilesimi> Etkilesimler(IEnumerable<Odunc> oduncler) =>
             oduncler
