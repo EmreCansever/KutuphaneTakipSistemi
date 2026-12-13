@@ -6,6 +6,7 @@ using KutuphaneTakip.Business;
 using KutuphaneTakip.Business.Modeller;
 using KutuphaneTakip.Entities.Enumlar;
 using KutuphaneTakip.UI.Formlar;
+using KutuphaneTakip.UI.YapayZeka;
 using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
@@ -102,10 +103,34 @@ namespace KutuphaneTakip.UI.Moduller
         public override void Yeni()
         {
             using var form = new OduncVerForm(Uygulama);
-            if (form.ShowDialog(FindForm()) == DialogResult.OK)
+            if (form.ShowDialog(FindForm()) != DialogResult.OK)
+                return;
+            Yenile();
+            Mesaj.Bilgi(FindForm(), "Kitap ödünç verildi." + RiskNotu(form.OlusanOduncId));
+        }
+
+        /// <summary>
+        /// Yapay zekâ modeli hazırsa yeni ödüncün gecikme riskini görevliye bilgi olarak ekler.
+        /// Model yoksa veya tahmin yapılamazsa ödünç işlemi etkilenmez (sadece not eklenmez).
+        /// </summary>
+        private string RiskNotu(int? oduncId)
+        {
+            if (oduncId == null)
+                return "";
+            try
             {
-                Yenile();
-                Mesaj.Bilgi(FindForm(), "Kitap ödünç verildi.");
+                var yz = YapayZekaYoneticisi.Ornek;
+                if (!yz.Risk.HazirMi)
+                    yz.Risk.DiskteVarsaYukle();
+                RiskSatiri? r = yz.RiskTahmini(Uygulama, oduncId.Value);
+                if (r == null)
+                    return "";
+                string uyari = r.RiskSeviyesi == "Yüksek" ? "\nÜyeye teslim tarihini hatırlatmanız önerilir." : "";
+                return $"\n\nYapay zekâ gecikme riski tahmini: {r.RiskSeviyesi} (%{r.RiskYuzdesi:0})\nEtkenler: {r.Aciklama}{uyari}";
+            }
+            catch (Exception)
+            {
+                return "";
             }
         }
 
