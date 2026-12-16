@@ -1,0 +1,66 @@
+classDiagram
+    direction TB
+    class IEntity {
+        <<interface>>
+        +int Id
+    }
+    class BaseEntity {
+        <<abstract>>
+        +int Id
+        +DateTime OlusturmaTarihi
+        +DateTime? GuncellemeTarihi
+    }
+    class Kisi {
+        <<abstract>>
+        +string Ad
+        +string Soyad
+        +string AdSoyad
+        +string RolAciklamasi*
+    }
+    class Uye {
+        +string UyeNo
+        +UyelikTuru UyelikTuru
+        +bool AktifMi
+    }
+    class Personel {
+        +string KullaniciAdi
+        +PersonelRolu Rol
+    }
+    class Kitap {
+        +string Isbn
+        +int StokAdedi
+        +int MevcutAdet
+    }
+    class Odunc {
+        +DateTime SonTeslimTarihi
+        +DateTime? IadeTarihi
+        +decimal Ceza
+        +int GecikmeGunu(bugun)
+    }
+    IEntity <|.. BaseEntity
+    BaseEntity <|-- Kisi
+    Kisi <|-- Uye
+    Kisi <|-- Personel
+    BaseEntity <|-- Kitap
+    BaseEntity <|-- Odunc
+
+    class IOduncPolitikasi {
+        <<interface>>
+        +int AzamiKitapSayisi
+        +int OduncGunSayisi
+        +decimal CezaHesapla(gun)
+    }
+    class OduncPolitikasi {
+        <<abstract>>
+        +decimal CezaHesapla(gun)
+    }
+    class OgrenciPolitikasi
+    class AkademisyenPolitikasi {
+        +decimal CezaHesapla(gun) override
+    }
+    class StandartPolitikasi
+    IOduncPolitikasi <|.. OduncPolitikasi
+    OduncPolitikasi <|-- OgrenciPolitikasi
+    OduncPolitikasi <|-- AkademisyenPolitikasi
+    OduncPolitikasi <|-- StandartPolitikasi
+

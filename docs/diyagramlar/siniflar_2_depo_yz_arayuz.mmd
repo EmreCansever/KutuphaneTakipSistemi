@@ -1,0 +1,45 @@
+classDiagram
+    direction TB
+    class IRepository~T~ {
+        <<interface>>
+        +TumunuGetir() List~T~
+        +Ekle(T)
+        +Guncelle(T)
+        +Sil(T)
+    }
+    class EfRepository~T~ {
+        #Sorgu() IQueryable~T~
+    }
+    IRepository~T~ <|.. EfRepository~T~
+    EfRepository~T~ <|-- KitapRepository
+    EfRepository~T~ <|-- UyeRepository
+    EfRepository~T~ <|-- OduncRepository
+
+    class IYapayZekaModeli {
+        <<interface>>
+        +Egit(gecmis) ModelOlcutleri
+        +DiskteVarsaYukle() bool
+    }
+    class ModelTemeli {
+        <<abstract>>
+        #MLContext Ml
+        #ITransformer Model
+    }
+    IYapayZekaModeli <|.. ModelTemeli
+    ModelTemeli <|-- KitapOneriMotoru
+    ModelTemeli <|-- GecikmeRiskTahmincisi
+
+    class ModulTemeli {
+        <<abstract>>
+        +string Baslik*
+        +Yenile()*
+        +Yeni()
+        +Duzenle()
+        +Sil()
+    }
+    ModulTemeli <|-- GostergePaneliModulu
+    ModulTemeli <|-- KitaplarModulu
+    ModulTemeli <|-- UyelerModulu
+    ModulTemeli <|-- OduncModulu
+    ModulTemeli <|-- TanimlarModulu
+    ModulTemeli <|-- YapayZekaModulu

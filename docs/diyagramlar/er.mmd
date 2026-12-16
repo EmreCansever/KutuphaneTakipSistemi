@@ -1,0 +1,69 @@
+erDiagram
+    KATEGORILER ||--o{ KITAPLAR : "sınıflandırır"
+    YAZARLAR ||--o{ KITAPLAR : "yazar"
+    YAYINEVLERI |o--o{ KITAPLAR : "yayımlar"
+    KITAPLAR ||--o{ ODUNCLER : "ödünç verilir"
+    UYELER ||--o{ ODUNCLER : "ödünç alır"
+    PERSONELLER |o--o{ ODUNCLER : "işlemi yapar"
+
+    KATEGORILER {
+        int Id PK
+        string Ad UK
+        string Aciklama
+    }
+    YAZARLAR {
+        int Id PK
+        string Ad
+        string Soyad
+        string Ulke
+        int DogumYili
+    }
+    YAYINEVLERI {
+        int Id PK
+        string Ad UK
+        string Sehir
+    }
+    KITAPLAR {
+        int Id PK
+        string Isbn UK
+        string Ad
+        int YayinYili
+        int SayfaSayisi
+        int StokAdedi
+        string RafNo
+        string Ozet
+        int KategoriId FK
+        int YazarId FK
+        int YayineviId FK
+    }
+    UYELER {
+        int Id PK
+        string UyeNo UK
+        string Ad
+        string Soyad
+        string Telefon
+        string Eposta
+        int UyelikTuru
+        date UyelikBaslangic
+        bool AktifMi
+    }
+    PERSONELLER {
+        int Id PK
+        string KullaniciAdi UK
+        string Ad
+        string Soyad
+        string ParolaOzeti
+        string ParolaTuzu
+        int Rol
+    }
+    ODUNCLER {
+        int Id PK
+        int KitapId FK
+        int UyeId FK
+        int PersonelId FK
+        date VerilisTarihi
+        date SonTeslimTarihi
+        date IadeTarihi
+        decimal Ceza
+        string Not
+    }
