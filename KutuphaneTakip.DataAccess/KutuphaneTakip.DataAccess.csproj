@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+    <!-- EF Core 10.0.0'ın getirdiği SQLitePCLRaw 2.1.11'de bilinen bir güvenlik açığı var (GHSA-2m69-gcr7-jv3q, NU1903).
+         Doğrudan daha yeni sürüme başvurularak geçişli (transitive) bağımlılık güncellenir. -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.12" />
   </ItemGroup>
 
   <ItemGroup>
