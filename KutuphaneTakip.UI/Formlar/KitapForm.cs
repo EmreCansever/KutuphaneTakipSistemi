@@ -79,8 +79,11 @@ namespace KutuphaneTakip.UI.Formlar
             layout.AddItem("Stok (kopya)", spnStok);
             layout.AddItem("Raf no", txtRaf);
             LayoutControlItem ozet = layout.AddItem("Özet", memOzet);
+            // Yüksek DPI ekranlarda ezilmemesi için ölçekli en küçük boyut; boş alanı özet kutusu doldurur
+            ozet.TextLocation = DevExpress.Utils.Locations.Top;
             ozet.SizeConstraintsType = SizeConstraintsType.Custom;
-            ozet.MinSize = new Size(100, 90);
+            ozet.MinSize = new Size(Olcek.S(100), Olcek.S(90));
+            ozet.MaxSize = new Size(0, 0);
             LayoutControlItem kaydet = layout.AddItem(string.Empty, btnKaydet);
             kaydet.TextVisible = false;
             layout.AddItem(string.Empty, btnIptal, kaydet, DevExpress.XtraLayout.Utils.InsertType.Right).TextVisible = false;

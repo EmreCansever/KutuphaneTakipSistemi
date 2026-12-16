@@ -27,14 +27,17 @@ namespace KutuphaneTakip.UI.Moduller
             // Üst araç çubuğu: denetimler DPI'ya göre ölçeklenmiş sabit konumlarla yerleştirilir
             var ust = new PanelControl { Dock = DockStyle.Top, Height = S(56) };
             int x = S(8);
-            foreach (var (metin, tikla) in new (string, EventHandler)[]
+            // Butonlar DevExpress'in hazır simgeleriyle (emoji her yazı tipinde görünmüyor)
+            foreach (var (metin, simge, tikla) in new (string, string, EventHandler)[]
             {
-                ("📕 Ödünç Ver", (s, e) => Yeni()),
-                ("📗 İade Al", (s, e) => IadeAl()),
-                ("⏱ Süre Uzat", (s, e) => SureUzat())
+                ("Ödünç Ver", "Add", (s, e) => Yeni()),
+                ("İade Al", "Undo", (s, e) => IadeAl()),
+                ("Süre Uzat", "Redo", (s, e) => SureUzat())
             })
             {
                 SimpleButton b = Buton(metin, tikla);
+                b.ImageOptions.ImageUri.Uri = simge;
+                b.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
                 b.Bounds = new Rectangle(x, S(10), S(140), S(36));
                 ust.Controls.Add(b);
                 x += S(148);
