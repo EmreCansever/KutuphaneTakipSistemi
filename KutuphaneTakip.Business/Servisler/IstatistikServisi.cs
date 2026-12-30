@@ -6,7 +6,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>Ana sayfa grafikleri ve özet kartlar için istatistikler (LINQ ile gruplama).</summary>
     public class IstatistikServisi
     {
         private readonly IRepository<Kitap> kitaplar;
@@ -36,7 +35,6 @@ namespace KutuphaneTakip.Business.Servisler
                 tum.Where(o => o.IadeTarihi >= ayBasi).Sum(o => o.Ceza));
         }
 
-        /// <summary>Son N ayın aylık ödünç sayıları (grafik için).</summary>
         public List<AdDeger> AylikOduncSayilari(int aySayisi = 12)
         {
             DateTime ilkAy = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-(aySayisi - 1));

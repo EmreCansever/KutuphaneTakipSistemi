@@ -2,9 +2,6 @@ using System.Security.Cryptography;
 
 namespace KutuphaneTakip.DataAccess.Guvenlik
 {
-    /// <summary>
-    /// Parolaları PBKDF2 (SHA-256, 100.000 tekrar) ile tuzlayarak özetler. Düz metin parola hiçbir yerde saklanmaz.
-    /// </summary>
     public static class ParolaYardimcisi
     {
         private const int TuzUzunlugu = 16;

@@ -7,10 +7,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>
-    /// Açılış ekranı: üstte anlık özet kartları, altta DevExpress ChartControl ile dört grafik
-    /// (aylık ödünç, kategori dağılımı, en çok okunanlar, üyelik türüne göre gecikme oranı).
-    /// </summary>
     public class GostergePaneliModulu : ModulTemeli
     {
         private readonly FlowLayoutPanel kartlar;
@@ -57,14 +53,12 @@ namespace KutuphaneTakip.UI.Moduller
 
             Bagla(grfAylik, Uygulama.Istatistik.AylikOduncSayilari(), "{V}");
             Bagla(grfKategori, Uygulama.Istatistik.KategoriDagilimi(), "{VP:P0}");
-            // En çok okunanlar yatay çubuk: en büyük değer en üstte görünsün diye ters sıralanır
             Bagla(grfEnCok, Uygulama.Istatistik.EnCokOkunanlar().AsEnumerable().Reverse().ToList(), "{V}");
             Bagla(grfGecikme, Uygulama.Istatistik.UyelikTuruneGoreGecikmeOrani(), "%{V}");
 
             if (grfEnCok.Diagram is XYDiagram yatay)
             {
                 yatay.Rotated = true;
-                // Kitap adlarının hepsi görünsün (çakışan etiketler gizlenmesin)
                 yatay.AxisX.Label.ResolveOverlappingOptions.AllowHide = false;
             }
             if (grfKategori.Series.Count > 0)

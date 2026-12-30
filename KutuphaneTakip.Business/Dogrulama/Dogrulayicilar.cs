@@ -4,7 +4,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Dogrulama
 {
-    /// <summary>Bir varlığın kurallara uygunluğunu kontrol eden genel sözleşme.</summary>
     public interface IDogrulayici<in T>
     {
         List<string> Dogrula(T varlik);
@@ -12,7 +11,6 @@ namespace KutuphaneTakip.Business.Dogrulama
 
     public static class DogrulayiciUzantilari
     {
-        /// <summary>Hata varsa tümünü tek bir DogrulamaHatasi ile fırlatır.</summary>
         public static void DogrulaVeFirlat<T>(this IDogrulayici<T> dogrulayici, T varlik)
         {
             List<string> hatalar = dogrulayici.Dogrula(varlik);
@@ -43,7 +41,6 @@ namespace KutuphaneTakip.Business.Dogrulama
             return hatalar;
         }
 
-        /// <summary>ISBN-10 veya ISBN-13 kontrol hanesini doğrular (tire ve boşluklar yok sayılır).</summary>
         public static bool IsbnGecerliMi(string? isbn)
         {
             string s = (isbn ?? "").Replace("-", "").Replace(" ", "").ToUpperInvariant();

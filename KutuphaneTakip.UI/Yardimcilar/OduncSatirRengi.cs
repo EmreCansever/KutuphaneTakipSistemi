@@ -4,7 +4,6 @@ using KutuphaneTakip.Entities.Enumlar;
 
 namespace KutuphaneTakip.UI.Yardimcilar
 {
-    /// <summary>Ödünç satırlarını duruma göre renklendirir (gecikmiş: kırmızı, ödünçte: sarı, geç iade: turuncu yazı).</summary>
     public static class OduncSatirRengi
     {
         public static void Uygula(object? sender, RowStyleEventArgs e)

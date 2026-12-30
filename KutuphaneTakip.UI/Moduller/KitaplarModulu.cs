@@ -7,7 +7,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>Kitap listesi: arama, gruplama, ekleme/düzenleme/silme. Rafta kalmayan kitaplar renklendirilir.</summary>
     public class KitaplarModulu : ModulTemeli
     {
         private readonly GridControl izgara;

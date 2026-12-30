@@ -5,7 +5,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Formlar
 {
-    /// <summary>Personel giriş ekranı.</summary>
     public class GirisForm : XtraForm
     {
         private readonly KutuphaneUygulamasi uygulama;

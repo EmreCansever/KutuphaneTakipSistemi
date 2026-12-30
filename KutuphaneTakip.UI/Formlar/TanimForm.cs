@@ -6,10 +6,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Formlar
 {
-    /// <summary>
-    /// Tanım formunda gösterilecek bir alanın tarifi: başlık, değeri okuyan/yazan temsilciler (delegate)
-    /// ve basit doğrulama bilgileri. Aynı form bu tariflerle kategori, yazar ve yayınevi için kullanılır.
-    /// </summary>
     public record TanimAlani<T>(
         string Baslik,
         Func<T, string?> Oku,
@@ -18,7 +14,6 @@ namespace KutuphaneTakip.UI.Formlar
         int MaksUzunluk = 100,
         (int Min, int Max)? SayiAraligi = null);
 
-    /// <summary>Generic ekleme/düzenleme penceresi. Alanlar TanimAlani listesinden otomatik oluşturulur.</summary>
     public class TanimForm<T> : XtraForm where T : BaseEntity, new()
     {
         private readonly TanimServisi<T> servis;
@@ -102,7 +97,6 @@ namespace KutuphaneTakip.UI.Formlar
             }
             catch (Exception ex)
             {
-                // Başarısız kayıttan sonra bellekteki nesne eski hâline döner; kullanıcı girdisi kutularda kalır
                 servis.GeriAl(varlik);
                 Mesaj.Goster(this, ex);
             }

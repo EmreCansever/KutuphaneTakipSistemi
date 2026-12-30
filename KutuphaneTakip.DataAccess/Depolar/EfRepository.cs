@@ -5,10 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KutuphaneTakip.DataAccess.Depolar
 {
-    /// <summary>
-    /// IRepository'nin EF Core ile genel (generic) uygulaması. Her değişiklik hemen kaydedilir.
-    /// Özel sorgular gerektiren varlıklar bu sınıftan türetilir (kalıtım + virtual metotlar).
-    /// </summary>
     public class EfRepository<T> : IRepository<T> where T : BaseEntity
     {
         protected readonly KutuphaneDbContext Baglam;
@@ -20,7 +16,6 @@ namespace KutuphaneTakip.DataAccess.Depolar
             Tablo = baglam.Set<T>();
         }
 
-        /// <summary>Alt sınıflar ilişkili tabloları (Include) eklemek için geçersiz kılabilir.</summary>
         protected virtual IQueryable<T> Sorgu() => Tablo;
 
         public virtual List<T> TumunuGetir() => Sorgu().ToList();
@@ -67,10 +62,6 @@ namespace KutuphaneTakip.DataAccess.Depolar
             }
         }
 
-        /// <summary>
-        /// Değişiklikleri kaydeder; veritabanı hatasında değişiklik geri alınır ki
-        /// başarısız kayıt bir sonraki işlemde tekrar denenmesin.
-        /// </summary>
         private void Kaydet(T varlik)
         {
             try

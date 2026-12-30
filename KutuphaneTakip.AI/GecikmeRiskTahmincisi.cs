@@ -4,11 +4,6 @@ using Microsoft.ML;
 
 namespace KutuphaneTakip.AI
 {
-    /// <summary>
-    /// Bir ödünç kaydının geç iade edilme olasılığını tahmin eden ikili sınıflandırma modeli (ML.NET FastTree).
-    /// Özellikler: üyelik türü, kategori, sayfa sayısı, ödünç süresi, ay, üyenin geçmiş ödünç sayısı ve gecikme oranı.
-    /// Üyenin geçmişi yalnızca ilgili ödünçten ÖNCEKİ kayıtlardan hesaplanır (geleceği görme / veri sızıntısı olmaz).
-    /// </summary>
     public class GecikmeRiskTahmincisi : ModelTemeli
     {
         private PredictionEngine<GecikmeGirdisi, GecikmeTahmini>? motor;
@@ -37,13 +32,10 @@ namespace KutuphaneTakip.AI
                     labelColumnName: nameof(GecikmeGirdisi.Label), featureColumnName: "Features",
                     numberOfLeaves: 12, numberOfTrees: 120, minimumExampleCountPerLeaf: 8, learningRate: 0.1));
 
-            // 1) %80 ile eğit, ayrılmış %20 üzerinde ölç
             ITransformer degerlendirmeModeli = pipeline.Fit(bolme.TrainSet);
             var olcum = Ml.BinaryClassification.Evaluate(degerlendirmeModeli.Transform(bolme.TestSet), labelColumnName: nameof(GecikmeGirdisi.Label));
-            // Bölünmüş veri görünümü satır sayısını önceden bilmez; etiket sütunu sayılarak bulunur
             int testSayisi = Ml.Data.CreateEnumerable<GecikmeGirdisi>(bolme.TestSet, reuseRowObject: true).Count();
 
-            // 2) Son modeli tüm verilerle eğit ve kaydet
             Model = pipeline.Fit(tumu);
             Sema = tumu.Schema;
             ModelHazir();
@@ -66,7 +58,6 @@ namespace KutuphaneTakip.AI
             motor = Ml.Model.CreatePredictionEngine<GecikmeGirdisi, GecikmeTahmini>(Model!);
         }
 
-        /// <summary>Henüz iade edilmemiş bir ödünç için geç iade riskini tahmin eder.</summary>
         public GecikmeRiski Tahmin(Odunc odunc, IReadOnlyList<Odunc> uyeninGecmisi)
         {
             if (motor == null)

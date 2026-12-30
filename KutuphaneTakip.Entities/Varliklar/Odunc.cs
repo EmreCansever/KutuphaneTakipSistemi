@@ -3,7 +3,6 @@ using KutuphaneTakip.Entities.Ortak;
 
 namespace KutuphaneTakip.Entities.Varliklar
 {
-    /// <summary>Bir kitabın bir üyeye ödünç verilmesi kaydı (Kitap–Üye arasındaki çoka-çok ilişkiyi taşır).</summary>
     public class Odunc : BaseEntity
     {
         public int KitapId { get; set; }
@@ -12,7 +11,6 @@ namespace KutuphaneTakip.Entities.Varliklar
         public int UyeId { get; set; }
         public Uye? Uye { get; set; }
 
-        /// <summary>İşlemi yapan personel (silinirse kayıt korunur).</summary>
         public int? PersonelId { get; set; }
         public Personel? Personel { get; set; }
 
@@ -20,14 +18,12 @@ namespace KutuphaneTakip.Entities.Varliklar
         public DateTime SonTeslimTarihi { get; set; }
         public DateTime? IadeTarihi { get; set; }
 
-        /// <summary>İade sırasında hesaplanıp kaydedilen gecikme cezası (TL).</summary>
         public decimal Ceza { get; set; }
 
         public string? Not { get; set; }
 
         public bool IadeEdildiMi => IadeTarihi != null;
 
-        /// <summary>Bugüne (veya iade tarihine) göre gecikme gün sayısı.</summary>
         public int GecikmeGunu(DateTime bugun)
         {
             DateTime karsilastirma = (IadeTarihi ?? bugun).Date;

@@ -2,7 +2,6 @@ using Microsoft.ML.Data;
 
 namespace KutuphaneTakip.AI.Modeller
 {
-    /// <summary>Öneri modeli için bir (üye, kitap) etkileşimi. Label: üye kitabı okuduysa 1.</summary>
     public class UyeKitapEtkilesimi
     {
         [KeyType(count: 100_000)]
@@ -19,7 +18,6 @@ namespace KutuphaneTakip.AI.Modeller
         public float Score { get; set; }
     }
 
-    /// <summary>Gecikme riski modeli için bir ödünç kaydının özellikleri.</summary>
     public class GecikmeGirdisi
     {
         public string UyelikTuru { get; set; } = "";
@@ -30,7 +28,6 @@ namespace KutuphaneTakip.AI.Modeller
         public float UyeGecmisOdunc { get; set; }
         public float UyeGecikmeOrani { get; set; }
 
-        /// <summary>Gerçek sonuç: kitap geç iade edildi mi? (yalnızca eğitimde dolu)</summary>
         public bool Label { get; set; }
     }
 

@@ -12,10 +12,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>
-    /// Kategori, yazar ve yayınevi tanımlarının yönetildiği modül. Her sekme aynı generic
-    /// TanimSekmesi&lt;T&gt; sınıfından oluşturulur; Ribbon butonları seçili sekmeye yönlendirilir.
-    /// </summary>
     public class TanimlarModulu : ModulTemeli
     {
         private readonly XtraTabControl sekmeler = new() { Dock = DockStyle.Fill };
@@ -48,7 +44,6 @@ namespace KutuphaneTakip.UI.Moduller
                 },
                 (nameof(Yayinevi.Ad), "Yayınevi"), (nameof(Yayinevi.Sehir), "Şehir")), "Yayınevleri");
 
-            // Gizli sekmedeki ızgara henüz oluşturulmadığı için veriler sekme seçildiğinde yüklenir
             sekmeler.SelectedPageChanged += (s, e) => Aktif.Yenile();
             Controls.Add(sekmeler);
         }
@@ -77,7 +72,6 @@ namespace KutuphaneTakip.UI.Moduller
         public override void Sil() => Aktif.Sil();
     }
 
-    /// <summary>Sekmelerin ortak soyut tabanı; modül sekmeleri tür bilmeden bu arayüzle yönetir.</summary>
     public abstract class TanimSekmesi : XtraUserControl
     {
         public abstract GridControl Izgara { get; }
@@ -87,7 +81,6 @@ namespace KutuphaneTakip.UI.Moduller
         public abstract void Sil();
     }
 
-    /// <summary>Tek bir tanım tablosunu (T) listeleyen ve ekleme/düzenleme/silme yapan generic sekme.</summary>
     public class TanimSekmesi<T> : TanimSekmesi where T : BaseEntity, new()
     {
         private const string KitapSayisiAlani = "KitapSayisi";
@@ -126,7 +119,6 @@ namespace KutuphaneTakip.UI.Moduller
                 return;
 
             IzgaraYardimcisi.Sutunlar(gorunum, sutunlar);
-            // Kayıtta saklanmayan, hesaplanan sütun: bu tanımı kullanan kitap sayısı
             var kolon = new GridColumn
             {
                 FieldName = KitapSayisiAlani,

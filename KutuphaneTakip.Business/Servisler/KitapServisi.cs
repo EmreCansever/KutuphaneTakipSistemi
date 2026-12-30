@@ -6,7 +6,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>Kitap ekleme/listeleme/güncelleme/silme işlemleri ve kuralları.</summary>
     public class KitapServisi
     {
         private readonly IRepository<Kitap> kitaplar;
@@ -57,7 +56,6 @@ namespace KutuphaneTakip.Business.Servisler
             kitaplar.Guncelle(kitap);
         }
 
-        /// <summary>Düzenleme penceresi iptal edildiğinde nesnedeki kaydedilmemiş değişiklikleri geri alır.</summary>
         public void GeriAl(Kitap kitap) => kitaplar.DegisiklikleriGeriAl(kitap);
 
         public void Sil(int id)

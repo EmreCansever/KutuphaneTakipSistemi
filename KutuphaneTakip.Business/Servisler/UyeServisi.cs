@@ -7,7 +7,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>Üye işlemleri: listeleme, ekleme (otomatik üye no), güncelleme, silme/pasifleştirme.</summary>
     public class UyeServisi
     {
         private readonly IRepository<Uye> uyeler;
@@ -67,13 +66,8 @@ namespace KutuphaneTakip.Business.Servisler
             uyeler.Guncelle(uye);
         }
 
-        /// <summary>Düzenleme penceresi iptal edildiğinde nesnedeki kaydedilmemiş değişiklikleri geri alır.</summary>
         public void GeriAl(Uye uye) => uyeler.DegisiklikleriGeriAl(uye);
 
-        /// <summary>
-        /// Ödünç geçmişi olmayan üye silinir; geçmişi olan üye silinmez, pasif yapılır (kayıtlar korunur).
-        /// </summary>
-        /// <returns>true: silindi, false: pasifleştirildi.</returns>
         public bool SilVeyaPasiflestir(int id)
         {
             Uye uye = uyeler.IdIleGetir(id) ?? throw new IsKuraliHatasi("Üye bulunamadı.");

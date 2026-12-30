@@ -7,10 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KutuphaneTakip.Business
 {
-    /// <summary>
-    /// Uygulamanın tüm servislerini tek noktada oluşturan "kompozisyon kökü".
-    /// Arayüz katmanı veritabanına doğrudan değil, yalnızca bu sınıftaki servisler üzerinden erişir.
-    /// </summary>
     public sealed class KutuphaneUygulamasi : IDisposable
     {
         private readonly KutuphaneDbContext baglam;
@@ -44,12 +40,10 @@ namespace KutuphaneTakip.Business
         public TanimServisi<Yayinevi> Yayinevleri { get; }
         public OrnekVeriServisi OrnekVeri { get; }
 
-        /// <summary>Ödünç geçmişini (ML.NET eğitimi için) okumaya yarar.</summary>
         public KutuphaneDbContext Baglam => baglam;
 
         public string VeritabaniKonumu => baglam.Database.GetDbConnection().DataSource;
 
-        /// <summary>Veritabanı yoksa oluşturur, boşsa örnek verileri ekler.</summary>
         public void VeritabaniniHazirla()
         {
             baglam.Database.EnsureCreated();

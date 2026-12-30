@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KutuphaneTakip.DataAccess.Depolar
 {
-    /// <summary>Kitapları kategori, yazar, yayınevi ve ödünç kayıtlarıyla birlikte getirir.</summary>
     public class KitapRepository : EfRepository<Kitap>
     {
         public KitapRepository(KutuphaneDbContext baglam) : base(baglam) { }
@@ -16,7 +15,6 @@ namespace KutuphaneTakip.DataAccess.Depolar
             .Include(k => k.Oduncler);
     }
 
-    /// <summary>Üyeleri ödünç geçmişleriyle birlikte getirir.</summary>
     public class UyeRepository : EfRepository<Uye>
     {
         public UyeRepository(KutuphaneDbContext baglam) : base(baglam) { }
@@ -24,7 +22,6 @@ namespace KutuphaneTakip.DataAccess.Depolar
         protected override IQueryable<Uye> Sorgu() => Tablo.Include(u => u.Oduncler);
     }
 
-    /// <summary>Ödünç kayıtlarını kitap, üye ve personel bilgileriyle birlikte getirir.</summary>
     public class OduncRepository : EfRepository<Odunc>
     {
         public OduncRepository(KutuphaneDbContext baglam) : base(baglam) { }

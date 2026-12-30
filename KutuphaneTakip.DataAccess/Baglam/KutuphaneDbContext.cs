@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KutuphaneTakip.DataAccess.Baglam
 {
-    /// <summary>EF Core veritabanı bağlamı (SQLite). Tablolar, ilişkiler ve kısıtlar burada tanımlanır.</summary>
     public class KutuphaneDbContext : DbContext
     {
         private readonly string? baglantiDizesi;
@@ -95,7 +94,6 @@ namespace KutuphaneTakip.DataAccess.Baglam
             model.Entity<Odunc>(e =>
             {
                 e.ToTable("Oduncler");
-                // SQLite decimal türünü doğrudan desteklemez; sıralama/toplama için double olarak saklanır
                 e.Property(o => o.Ceza).HasConversion<double>();
                 e.Property(o => o.Not).HasMaxLength(250);
                 e.HasIndex(o => new { o.UyeId, o.IadeTarihi });
@@ -106,7 +104,6 @@ namespace KutuphaneTakip.DataAccess.Baglam
             });
         }
 
-        /// <summary>Güncellenen kayıtların GuncellemeTarihi alanını otomatik doldurur.</summary>
         public override int SaveChanges()
         {
             foreach (var giris in ChangeTracker.Entries<BaseEntity>())

@@ -4,9 +4,6 @@ using Microsoft.ML;
 
 namespace KutuphaneTakip.AI
 {
-    /// <summary>
-    /// ML.NET modellerinin ortak işlerini (MLContext, kaydetme/yükleme, klasör yönetimi) üstlenen soyut temel sınıf.
-    /// </summary>
     public abstract class ModelTemeli : IYapayZekaModeli
     {
         protected readonly MLContext Ml = new(seed: 219);
@@ -26,7 +23,6 @@ namespace KutuphaneTakip.AI
 
         public abstract ModelOlcutleri Egit(IReadOnlyList<Odunc> oduncGecmisi);
 
-        /// <summary>Model yüklendikten sonra alt sınıfın tahmin motorunu hazırlaması için.</summary>
         protected abstract void ModelHazir();
 
         protected void Kaydet()
@@ -50,7 +46,6 @@ namespace KutuphaneTakip.AI
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is FormatException || ex is IOException || ex is ArgumentException)
             {
-                // Bozuk / eski sürüm model dosyası: yeniden eğitilecek
                 Model = null;
                 return false;
             }

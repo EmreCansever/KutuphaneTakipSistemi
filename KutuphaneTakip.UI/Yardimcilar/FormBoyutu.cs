@@ -1,9 +1,5 @@
 namespace KutuphaneTakip.UI.Yardimcilar
 {
-    /// <summary>
-    /// Koddan oluşturulan pencereler yüksek DPI ekranlarda küçük kalmasın diye
-    /// istemci alanını ekran ölçeğine göre büyütür.
-    /// </summary>
     public static class FormBoyutu
     {
         public static void Ayarla(Form form, int genislik, int yukseklik)

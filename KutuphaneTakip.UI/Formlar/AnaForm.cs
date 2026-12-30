@@ -10,10 +10,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Formlar
 {
-    /// <summary>
-    /// Ribbon menülü ana pencere. Modüller bir sözlükte (Dictionary) tutulur, ilk açıldıklarında oluşturulur
-    /// ve ortadaki panelde gösterilir. Ortak işlem butonları aktif modüle yönlendirilir.
-    /// </summary>
     public class AnaForm : RibbonForm
     {
         private readonly KutuphaneUygulamasi uygulama;

@@ -2,10 +2,6 @@ using System.Text.Json;
 
 namespace KutuphaneTakip.DataAccess.Baglam
 {
-    /// <summary>
-    /// Veritabanı dosyasının yolunu belirler. Bağlantı bilgisi koda gömülmez:
-    /// uygulama klasöründeki <c>appsettings.json</c> (repoya yüklenmez) okunur, yoksa varsayılan yol kullanılır.
-    /// </summary>
     public static class VeritabaniAyarlari
     {
         public const string AyarDosyasiAdi = "appsettings.json";
@@ -13,7 +9,6 @@ namespace KutuphaneTakip.DataAccess.Baglam
         public static string VarsayilanVeritabaniYolu => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KutuphaneTakip", "kutuphane.db");
 
-        /// <summary>SQLite bağlantı dizesini döndürür ve veritabanı klasörünü oluşturur.</summary>
         public static string BaglantiDizesi()
         {
             string yol = AyardanVeritabaniYolu() ?? VarsayilanVeritabaniYolu;
@@ -40,7 +35,6 @@ namespace KutuphaneTakip.DataAccess.Baglam
             }
             catch (JsonException)
             {
-                // bozuk ayar dosyası: varsayılan yol kullanılır
             }
             return null;
         }

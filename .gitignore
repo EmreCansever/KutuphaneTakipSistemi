@@ -1,4 +1,3 @@
-## Visual Studio / .NET derleme çıktıları
 .vs/
 [Bb]in/
 [Oo]bj/
@@ -13,16 +12,13 @@ x86/
 *.sln.docstates
 *.rsuser
 
-## NuGet
 *.nupkg
 packages/
 project.lock.json
 project.fragment.lock.json
 
-## Python
 __pycache__/
 
-## Diğer
 *.cache
 *.tmp
 *.log
@@ -30,15 +26,12 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-## Yerel veritabanı ve ayar dosyaları (bağlantı dizesi / kişisel veri repoya yüklenmez)
 *.db
 *.db-shm
 *.db-wal
 appsettings.json
 appsettings.*.local.json
 
-## DevExpress lisans dosyası
 DevExpress_License.txt
 
-## ML.NET eğitilmiş modeller (uygulama çalışırken yeniden üretilir)
 Modeller/*.zip

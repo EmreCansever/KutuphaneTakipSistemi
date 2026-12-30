@@ -7,10 +7,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Formlar
 {
-    /// <summary>
-    /// Ödünç verme penceresi: üye ve kitap aranarak seçilir, kurallar seçim anında kontrol edilip
-    /// sorun varsa kırmızı, yoksa son teslim tarihiyle birlikte yeşil gösterilir.
-    /// </summary>
     public class OduncVerForm : XtraForm
     {
         private readonly KutuphaneUygulamasi uygulama;
@@ -37,7 +33,6 @@ namespace KutuphaneTakip.UI.Formlar
                 slkUye.EditValue = onSeciliUyeId;
         }
 
-        /// <summary>Ödünç verme sonrası oluşan kaydın kimliği (yapay zekâ risk tahmini için kullanılır).</summary>
         public int? OlusanOduncId { get; private set; }
 
         private void ArayuzuOlustur()
@@ -63,7 +58,6 @@ namespace KutuphaneTakip.UI.Formlar
             Controls.Add(layout);
             layout.AddItem("Üye", slkUye);
             layout.AddItem("Kitap", slkKitap);
-            // Kontrol mesajı sabit yükseklikte; kalan boşluğu not alanı doldurur (yüksek DPI'da da)
             LayoutControlItem kontrol = layout.AddItem(string.Empty, lblKontrol);
             kontrol.TextVisible = false;
             kontrol.SizeConstraintsType = SizeConstraintsType.Custom;
@@ -92,7 +86,6 @@ namespace KutuphaneTakip.UI.Formlar
             GridView g = kutu.Properties.View;
             g.OptionsSelection.EnableAppearanceFocusedCell = false;
             g.OptionsView.ShowIndicator = false;
-            // Kimlik sütunu kullanıcıya gösterilmez
             kutu.Popup += (s, e) =>
             {
                 if (g.Columns["Id"] is DevExpress.XtraGrid.Columns.GridColumn id)

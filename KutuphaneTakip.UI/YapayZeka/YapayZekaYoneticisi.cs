@@ -6,15 +6,9 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.UI.YapayZeka
 {
-    /// <summary>Aktif bir ödüncün risk tahminiyle birlikte ızgarada gösterilen satırı.</summary>
     public record RiskSatiri(int OduncId, string KitapAdi, string UyeNo, string UyeAdSoyad, string Uyelik,
         DateTime SonTeslimTarihi, int KalanGun, double RiskYuzdesi, string RiskSeviyesi, string Aciklama);
 
-    /// <summary>
-    /// İki ML.NET modelini (öneri ve gecikme riski) uygulama boyunca tek yerden yönetir:
-    /// diskte kayıtlı model varsa yükler, yoksa ödünç geçmişinden eğitir.
-    /// Modeller IYapayZekaModeli arayüzü üzerinden birlikte ele alınır.
-    /// </summary>
     public sealed class YapayZekaYoneticisi
     {
         private static YapayZekaYoneticisi? ornek;
@@ -29,7 +23,6 @@ namespace KutuphaneTakip.UI.YapayZeka
 
         private YapayZekaYoneticisi() { }
 
-        /// <summary>Modeller hazır değilse önce diskten yüklemeyi, olmazsa eğitmeyi dener.</summary>
         public void Hazirla(KutuphaneUygulamasi uygulama)
         {
             if (HazirMi)
@@ -39,7 +32,6 @@ namespace KutuphaneTakip.UI.YapayZeka
                 Egit(uygulama);
         }
 
-        /// <summary>Tüm modelleri güncel ödünç geçmişiyle yeniden eğitir ve ölçütleri döndürür.</summary>
         public List<ModelOlcutleri> Egit(KutuphaneUygulamasi uygulama)
         {
             SplashScreenManager.ShowDefaultWaitForm("Yapay Zekâ", "Modeller ödünç geçmişiyle eğitiliyor...");
@@ -60,7 +52,6 @@ namespace KutuphaneTakip.UI.YapayZeka
             return Oneri.Oner(uye, uygulama.Kitaplar.OduncVerilebilirler(), uygulama.Oduncler.TumKayitlar(), adet);
         }
 
-        /// <summary>İade edilmemiş tüm ödünçler için risk tahmini (en riskli en üstte).</summary>
         public List<RiskSatiri> RiskListesi(KutuphaneUygulamasi uygulama)
         {
             List<Odunc> tumu = uygulama.Oduncler.TumKayitlar();
@@ -71,7 +62,6 @@ namespace KutuphaneTakip.UI.YapayZeka
                 .ToList();
         }
 
-        /// <summary>Tek bir ödünç için risk (ödünç verme sonrasında bilgi amaçlı gösterilir).</summary>
         public RiskSatiri? RiskTahmini(KutuphaneUygulamasi uygulama, int oduncId)
         {
             if (!Risk.HazirMi)
@@ -85,7 +75,6 @@ namespace KutuphaneTakip.UI.YapayZeka
         {
             GecikmeRiski r = Risk.Tahmin(o, uyeGecmisi);
             int kalanGun = (int)(o.SonTeslimTarihi.Date - DateTime.Today).TotalDays;
-            // Teslim tarihi geçmişse tahmin değil gerçek durum gösterilir
             string seviye = kalanGun < 0 ? "Gecikti" : r.RiskSeviyesi;
             return new RiskSatiri(o.Id, o.Kitap?.Ad ?? "", o.Uye?.UyeNo ?? "", o.Uye?.AdSoyad ?? "", o.Uye?.RolAciklamasi ?? "",
                 o.SonTeslimTarihi, kalanGun, Math.Round(r.Olasilik * 100, 1), seviye, r.Aciklama);

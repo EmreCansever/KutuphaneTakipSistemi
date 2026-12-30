@@ -2,7 +2,6 @@ using KutuphaneTakip.Entities.Ortak;
 
 namespace KutuphaneTakip.Entities.Varliklar
 {
-    /// <summary>Kütüphanedeki bir kitap başlığı ve o başlığa ait kopya (stok) bilgisi.</summary>
     public class Kitap : BaseEntity
     {
         private int stokAdedi;
@@ -14,7 +13,6 @@ namespace KutuphaneTakip.Entities.Varliklar
         public string? RafNo { get; set; }
         public string? Ozet { get; set; }
 
-        /// <summary>Kütüphanedeki toplam kopya sayısı; negatif olamaz.</summary>
         public int StokAdedi
         {
             get => stokAdedi;
@@ -37,10 +35,8 @@ namespace KutuphaneTakip.Entities.Varliklar
 
         public ICollection<Odunc> Oduncler { get; set; } = new List<Odunc>();
 
-        /// <summary>Şu an ödünçte olan kopya sayısı (iade edilmemiş kayıtlar).</summary>
         public int OduncteOlanAdet => Oduncler.Count(o => o.IadeTarihi == null);
 
-        /// <summary>Rafta, ödünç verilebilir kopya sayısı.</summary>
         public int MevcutAdet => Math.Max(0, StokAdedi - OduncteOlanAdet);
 
         public override string ToString() => $"{Ad} ({Yazar?.AdSoyad})";

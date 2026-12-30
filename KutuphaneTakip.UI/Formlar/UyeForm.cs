@@ -9,7 +9,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Formlar
 {
-    /// <summary>Üye ekleme / düzenleme penceresi. Seçilen üyelik türünün ödünç kuralları anlık gösterilir.</summary>
     public class UyeForm : XtraForm
     {
         private readonly KutuphaneUygulamasi uygulama;

@@ -2,10 +2,6 @@ using KutuphaneTakip.Entities.Ortak;
 
 namespace KutuphaneTakip.Entities.Varliklar
 {
-    /// <summary>
-    /// Üye ve personelin ortak özelliklerini taşıyan soyut temel sınıf (kalıtım).
-    /// Ad ve soyad atanırken doğrulanır ve düzeltilir (kapsülleme).
-    /// </summary>
     public abstract class Kisi : BaseEntity
     {
         private string ad = "";
@@ -28,7 +24,6 @@ namespace KutuphaneTakip.Entities.Varliklar
 
         public string AdSoyad => $"{Ad} {Soyad}";
 
-        /// <summary>Kişinin sistemdeki rolünü açıklayan metin; alt sınıflar kendine göre doldurur (çok biçimlilik).</summary>
         public abstract string RolAciklamasi { get; }
 
         public override string ToString() => AdSoyad;

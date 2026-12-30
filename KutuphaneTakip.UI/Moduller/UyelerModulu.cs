@@ -8,10 +8,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>
-    /// Üye listesi (üstte) ve seçilen üyenin ödünç geçmişi (altta) — ana/detay görünümü.
-    /// Pasif üyeler gri, gecikmiş kitabı olan üyeler kırmızı gösterilir.
-    /// </summary>
     public class UyelerModulu : ModulTemeli
     {
         private readonly GridControl izgara;

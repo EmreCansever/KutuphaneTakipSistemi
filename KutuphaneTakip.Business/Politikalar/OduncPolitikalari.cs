@@ -2,7 +2,6 @@ using KutuphaneTakip.Entities.Enumlar;
 
 namespace KutuphaneTakip.Business.Politikalar
 {
-    /// <summary>Üyelik türüne göre değişen ödünç kurallarının sözleşmesi.</summary>
     public interface IOduncPolitikasi
     {
         string Ad { get; }
@@ -10,17 +9,11 @@ namespace KutuphaneTakip.Business.Politikalar
         int OduncGunSayisi { get; }
         decimal GunlukCeza { get; }
 
-        /// <summary>Gecikme gün sayısına göre ödenecek ceza.</summary>
         decimal CezaHesapla(int gecikmeGunu);
     }
 
-    /// <summary>
-    /// Ortak ceza hesaplamasını içeren soyut temel sınıf. Alt sınıflar değerleri belirler,
-    /// gerekirse hesaplamayı geçersiz kılar (çok biçimlilik).
-    /// </summary>
     public abstract class OduncPolitikasi : IOduncPolitikasi
     {
-        /// <summary>Tek bir gecikme için kesilebilecek en yüksek ceza (TL).</summary>
         public const decimal AzamiCeza = 150m;
 
         public abstract string Ad { get; }
@@ -49,7 +42,6 @@ namespace KutuphaneTakip.Business.Politikalar
 
     public sealed class AkademisyenPolitikasi : OduncPolitikasi
     {
-        /// <summary>Akademisyenlere ilk 3 gecikme günü için ceza uygulanmaz.</summary>
         public const int TolerasGunu = 3;
 
         public override string Ad => "Akademisyen";
@@ -68,7 +60,6 @@ namespace KutuphaneTakip.Business.Politikalar
         public override decimal GunlukCeza => 3m;
     }
 
-    /// <summary>Üyelik türüne uygun politika nesnesini verir (Dictionary ile basit fabrika).</summary>
     public static class OduncPolitikasiFabrikasi
     {
         private static readonly Dictionary<UyelikTuru, IOduncPolitikasi> Politikalar = new()

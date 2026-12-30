@@ -2,12 +2,10 @@ using KutuphaneTakip.Entities.Enumlar;
 
 namespace KutuphaneTakip.Entities.Varliklar
 {
-    /// <summary>Sisteme giriş yapıp işlem yapan kütüphane görevlisi.</summary>
     public class Personel : Kisi
     {
         public string KullaniciAdi { get; set; } = "";
 
-        /// <summary>Parola düz metin olarak saklanmaz; PBKDF2 özeti ve tuzu saklanır.</summary>
         public string ParolaOzeti { get; set; } = "";
         public string ParolaTuzu { get; set; } = "";
 

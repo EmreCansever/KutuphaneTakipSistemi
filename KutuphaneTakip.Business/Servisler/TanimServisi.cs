@@ -6,10 +6,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>
-    /// Kategori, yazar ve yayınevi gibi basit tanım tablolarının ortak CRUD servisi (generic sınıf).
-    /// Bağlı kitabı olan kayıt silinemez.
-    /// </summary>
     public class TanimServisi<T> where T : BaseEntity
     {
         private readonly IRepository<T> depo;
@@ -33,7 +29,6 @@ namespace KutuphaneTakip.Business.Servisler
 
         public List<T> Listele() => depo.TumunuGetir().OrderBy(adSecici).ToList();
 
-        /// <summary>Her tanım kaydının kaç kitapta kullanıldığını döndürür (Id → kitap sayısı).</summary>
         public Dictionary<int, int> KitapSayilari() =>
             kitaplar.TumunuGetir()
                 .Select(kitapBaglantisi)
@@ -41,7 +36,6 @@ namespace KutuphaneTakip.Business.Servisler
                 .GroupBy(id => id!.Value)
                 .ToDictionary(g => g.Key, g => g.Count());
 
-        /// <summary>Kaydedilemeyen değişiklikleri bellekteki nesneden geri alır.</summary>
         public void GeriAl(T varlik) => depo.DegisiklikleriGeriAl(varlik);
 
         public void Kaydet(T varlik)

@@ -4,7 +4,6 @@ using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 
 namespace KutuphaneTakip.UI.Yardimcilar
 {
-    /// <summary>Tüm modüllerdeki GridControl'leri aynı kurallarla hazırlayan yardımcı.</summary>
     public static class IzgaraYardimcisi
     {
         public static (GridControl Izgara, GridView Gorunum) Olustur(bool aramaPaneli = true)
@@ -24,7 +23,6 @@ namespace KutuphaneTakip.UI.Yardimcilar
             return (izgara, gorunum);
         }
 
-        /// <summary>Sütun başlıklarını ve görünürlüğünü ayarlar; listede olmayan sütunlar gizlenir.</summary>
         public static void Sutunlar(GridView gorunum, params (string Alan, string Baslik)[] sutunlar)
         {
             gorunum.BeginUpdate();
@@ -34,8 +32,6 @@ namespace KutuphaneTakip.UI.Yardimcilar
                 foreach (DevExpress.XtraGrid.Columns.GridColumn kolon in gorunum.Columns)
                     kolon.Visible = false;
 
-                // Sıra sondan başa doğru her sütunu en başa (0) koyarak verilir; böylece
-                // görünür sütunların ara indeksleri birbirini kaydırmaz.
                 var gorunenler = new List<DevExpress.XtraGrid.Columns.GridColumn>();
                 foreach (var (alan, baslik) in sutunlar)
                 {
@@ -55,7 +51,6 @@ namespace KutuphaneTakip.UI.Yardimcilar
             gorunum.BestFitColumns();
         }
 
-        /// <summary>Satıra çift tıklanınca verilen işlemi çalıştırır (başlık/boş alan tıklamaları yok sayılır).</summary>
         public static void CiftTiklama(GridView gorunum, Action islem)
         {
             gorunum.DoubleClick += (s, e) =>

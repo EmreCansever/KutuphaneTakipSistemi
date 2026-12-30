@@ -6,12 +6,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>
-    /// Boş veritabanını gösterim (demo) amaçlı örnek verilerle doldurur: kategoriler, yazarlar, kitaplar,
-    /// kurgusal üyeler, personel ve yaklaşık 18 aylık sentetik ödünç geçmişi.
-    /// Ödünç geçmişi ML.NET modellerinin (öneri, gecikme riski) eğitimi için de kullanılır.
-    /// Rastgelelik sabit tohumla üretildiği için her kurulumda aynı veri oluşur.
-    /// </summary>
     public class OrnekVeriServisi
     {
         private readonly KutuphaneDbContext baglam;
@@ -69,7 +63,6 @@ namespace KutuphaneTakip.Business.Servisler
 
         private List<Kitap> KitaplariOlustur(Dictionary<string, Kategori> kategoriler)
         {
-            // (Kitap adı, yazar adı, yazar soyadı, ülke, kategori, yıl, sayfa, yayınevi)
             var veri = new (string Ad, string YAd, string YSoyad, string Ulke, string Kat, int Yil, int Sayfa, string Yayinevi)[]
             {
                 ("Kürk Mantolu Madonna", "Sabahattin", "Ali", "Türkiye", "Roman", 1943, 160, "Yapı Kredi Yayınları"),
@@ -149,10 +142,9 @@ namespace KutuphaneTakip.Business.Servisler
             return kitaplar;
         }
 
-        /// <summary>Kurgusal (gerçek dışı) ISBN-13 numarası üretir; kontrol hanesi geçerlidir.</summary>
         public static string Isbn13Uret(int sira)
         {
-            string govde = $"97860521{sira:0000}"; // 12 hane
+            string govde = $"97860521{sira:0000}";
             int toplam = 0;
             for (int i = 0; i < 12; i++)
                 toplam += (govde[i] - '0') * (i % 2 == 0 ? 1 : 3);
@@ -199,7 +191,6 @@ namespace KutuphaneTakip.Business.Servisler
 
             foreach (Uye uye in uyeler)
             {
-                // Her üyenin iki favori kategorisi ve kendine özgü bir gecikme eğilimi vardır
                 string[] favoriler = kategoriAdlari.OrderBy(_ => rnd.Next()).Take(2).ToArray();
                 double egilim = rnd.NextDouble() * 0.30;
                 IOduncPolitikasi politika = OduncPolitikasiFabrikasi.Getir(uye.UyelikTuru);
@@ -236,7 +227,6 @@ namespace KutuphaneTakip.Business.Servisler
                 }
             }
 
-            // Güncel (iade edilmemiş) ödünçler: bazıları gecikmiş durumda
             var stokKullanimi = new Dictionary<int, int>();
             foreach (Uye uye in uyeler.Where(u => u.AktifMi).OrderBy(_ => rnd.Next()).Take(26))
             {

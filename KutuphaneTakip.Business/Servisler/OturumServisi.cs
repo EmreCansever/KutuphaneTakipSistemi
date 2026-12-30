@@ -5,7 +5,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>Personel girişi ve oturumdaki kullanıcı bilgisini yönetir.</summary>
     public class OturumServisi
     {
         private const int AzamiHataliDeneme = 5;

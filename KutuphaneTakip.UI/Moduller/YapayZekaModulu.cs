@@ -10,27 +10,19 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>
-    /// ML.NET ile çalışan iki yapay zekâ özelliğinin ekranı:
-    /// 1) Üyeye kişisel kitap önerisi (Matrix Factorization), 2) aktif ödünçler için gecikme riski (FastTree).
-    /// Üçüncü sekmede modellerin ayrılmış test verisindeki başarı ölçütleri gösterilir.
-    /// </summary>
     public class YapayZekaModulu : ModulTemeli
     {
         private readonly YapayZekaYoneticisi yz = YapayZekaYoneticisi.Ornek;
         private readonly XtraTabControl sekmeler = new() { Dock = DockStyle.Fill };
 
-        // Öneri sekmesi
         private readonly SearchLookUpEdit slkUye = new();
         private readonly GridControl izgaraOneri;
         private readonly GridView gorunumOneri;
         private readonly LabelControl lblOneriBilgi = new();
 
-        // Risk sekmesi
         private readonly GridControl izgaraRisk;
         private readonly GridView gorunumRisk;
 
-        // Model bilgisi sekmesi
         private readonly MemoEdit memModel = new() { Dock = DockStyle.Fill };
 
         private bool oneriSutunlari, riskSutunlari;
@@ -65,8 +57,6 @@ namespace KutuphaneTakip.UI.Moduller
             yz.Hazirla(Uygulama);
             AktifSekmeyiYenile();
         }
-
-        // ---------- Arayüz ----------
 
         private PanelControl UstPanel()
         {
@@ -155,8 +145,6 @@ namespace KutuphaneTakip.UI.Moduller
             sayfa.Controls.Add(memModel);
             return sayfa;
         }
-
-        // ---------- Veriler ----------
 
         private void AktifSekmeyiYenile()
         {

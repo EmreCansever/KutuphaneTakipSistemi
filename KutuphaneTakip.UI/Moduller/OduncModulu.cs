@@ -11,7 +11,6 @@ using KutuphaneTakip.UI.Yardimcilar;
 
 namespace KutuphaneTakip.UI.Moduller
 {
-    /// <summary>Ödünç verme, iade alma ve süre uzatma ekranı. Kayıtlar duruma göre renklendirilir.</summary>
     public class OduncModulu : ModulTemeli
     {
         private readonly GridControl izgara;
@@ -24,10 +23,8 @@ namespace KutuphaneTakip.UI.Moduller
             (izgara, gorunum) = IzgaraYardimcisi.Olustur();
             gorunum.RowStyle += OduncSatirRengi.Uygula;
 
-            // Üst araç çubuğu: denetimler DPI'ya göre ölçeklenmiş sabit konumlarla yerleştirilir
             var ust = new PanelControl { Dock = DockStyle.Top, Height = S(56) };
             int x = S(8);
-            // Butonlar DevExpress'in hazır simgeleriyle (emoji her yazı tipinde görünmüyor)
             foreach (var (metin, simge, tikla) in new (string, string, EventHandler)[]
             {
                 ("Ödünç Ver", "Add", (s, e) => Yeni()),
@@ -102,7 +99,6 @@ namespace KutuphaneTakip.UI.Moduller
             }
         }
 
-        /// <summary>Ribbon'daki "Yeni" = yeni ödünç kaydı.</summary>
         public override void Yeni()
         {
             using var form = new OduncVerForm(Uygulama);
@@ -112,10 +108,6 @@ namespace KutuphaneTakip.UI.Moduller
             Mesaj.Bilgi(FindForm(), "Kitap ödünç verildi." + RiskNotu(form.OlusanOduncId));
         }
 
-        /// <summary>
-        /// Yapay zekâ modeli hazırsa yeni ödüncün gecikme riskini görevliye bilgi olarak ekler.
-        /// Model yoksa veya tahmin yapılamazsa ödünç işlemi etkilenmez (sadece not eklenmez).
-        /// </summary>
         private string RiskNotu(int? oduncId)
         {
             if (oduncId == null)
@@ -137,10 +129,8 @@ namespace KutuphaneTakip.UI.Moduller
             }
         }
 
-        /// <summary>Ribbon'daki "Düzenle" = seçili ödünç için süre uzatma.</summary>
         public override void Duzenle() => SureUzat();
 
-        /// <summary>Ödünç kayıtları geçmiş olarak saklanır; silme yerine iade alınır.</summary>
         public override void Sil() =>
             Mesaj.Bilgi(FindForm(), "Ödünç kayıtları kütüphane geçmişi olarak saklandığı için silinmez.\nKitap geri geldiyse \"İade Al\" kullanın.");
 

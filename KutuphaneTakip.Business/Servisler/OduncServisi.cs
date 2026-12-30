@@ -7,7 +7,6 @@ using KutuphaneTakip.Entities.Varliklar;
 
 namespace KutuphaneTakip.Business.Servisler
 {
-    /// <summary>Ödünç verme, iade alma ve süre uzatma işlemleri; tüm kurallar üyenin politikasına göre uygulanır.</summary>
     public class OduncServisi
     {
         private readonly OduncRepository oduncler;
@@ -39,13 +38,10 @@ namespace KutuphaneTakip.Business.Servisler
 
         public Odunc? Getir(int id) => oduncler.IdIleGetir(id);
 
-        /// <summary>Tüm ödünç kayıtları (kitap, kategori ve üye bilgisiyle) — yapay zekâ modellerinin eğitim verisi.</summary>
         public List<Odunc> TumKayitlar() => oduncler.TumunuGetir();
 
-        /// <summary>Henüz iade edilmemiş ödünç kayıtları (risk tahmini için).</summary>
         public List<Odunc> AktifKayitlar() => oduncler.AktifOduncler();
 
-        /// <summary>Ödünç vermeden önce kuralları kontrol eder; sorun yoksa boş liste döner (arayüz uyarı göstermek için kullanır).</summary>
         public List<string> OduncVerilebilirMi(int kitapId, int uyeId)
         {
             var sorunlar = new List<string>();
@@ -91,7 +87,6 @@ namespace KutuphaneTakip.Business.Servisler
             return odunc;
         }
 
-        /// <summary>Kitabı iade alır, gecikme varsa politikaya göre cezayı hesaplayıp kaydeder.</summary>
         public decimal IadeAl(int oduncId)
         {
             Odunc odunc = oduncler.IdIleGetir(oduncId) ?? throw new IsKuraliHatasi("Ödünç kaydı bulunamadı.");
@@ -104,7 +99,6 @@ namespace KutuphaneTakip.Business.Servisler
             return odunc.Ceza;
         }
 
-        /// <summary>Gecikmemiş bir ödüncün süresini politikadaki gün sayısının yarısı kadar bir kez uzatır.</summary>
         public DateTime SureUzat(int oduncId)
         {
             Odunc odunc = oduncler.IdIleGetir(oduncId) ?? throw new IsKuraliHatasi("Ödünç kaydı bulunamadı.");

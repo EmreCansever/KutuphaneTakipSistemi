@@ -1,6 +1,5 @@
 namespace KutuphaneTakip.Entities.Enumlar
 {
-    /// <summary>Bir ödünç kaydının o anki durumu (veritabanında saklanmaz, tarihlerden hesaplanır).</summary>
     public enum OduncDurumu
     {
         Oduncte = 1,

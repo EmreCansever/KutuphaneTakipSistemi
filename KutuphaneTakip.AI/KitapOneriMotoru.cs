@@ -5,11 +5,6 @@ using Microsoft.ML.Trainers;
 
 namespace KutuphaneTakip.AI
 {
-    /// <summary>
-    /// Ödünç geçmişinden "benzer okuyucular" ilişkisini öğrenen öneri motoru.
-    /// ML.NET Matrix Factorization (one-class / örtük geri bildirim) kullanır: bir üyenin okuduğu kitaplar 1,
-    /// diğerleri bilinmiyor kabul edilir. Geçmişi çok az olan üyelere popülerlik tabanlı öneri yapılır.
-    /// </summary>
     public class KitapOneriMotoru : ModelTemeli
     {
         private const int DegerlendirmeListesiBoyu = 10;
@@ -24,8 +19,6 @@ namespace KutuphaneTakip.AI
             if (tumu.Count < 30)
                 throw new InvalidOperationException("Öneri modelini eğitmek için en az 30 ödünç kaydı gerekir.");
 
-            // Değerlendirme: her üyenin en son okuduğu kitap ayrılır, model kalanlarla eğitilip
-            // bu kitabın ilk 10 öneri arasında çıkıp çıkmadığına bakılır (Hit Rate@10).
             var sonOkunanlar = oduncGecmisi
                 .GroupBy(o => o.UyeId)
                 .Where(g => g.Select(o => o.KitapId).Distinct().Count() >= 3)
@@ -51,7 +44,6 @@ namespace KutuphaneTakip.AI
                     hibritIsabet++;
             }
 
-            // Son model tüm verilerle eğitilir
             Egit(tumu);
             Kaydet();
 
@@ -101,7 +93,6 @@ namespace KutuphaneTakip.AI
             return float.IsNaN(skor) ? 0f : skor;
         }
 
-        /// <summary>Üyenin henüz okumadığı ve rafta bulunan kitaplar arasından en uygun olanları önerir.</summary>
         public List<KitapOnerisi> Oner(Uye uye, IReadOnlyList<Kitap> kitaplar, IReadOnlyList<Odunc> oduncGecmisi, int adet = 5)
         {
             var uyeninOduncleri = oduncGecmisi.Where(o => o.UyeId == uye.Id).ToList();
@@ -137,11 +128,6 @@ namespace KutuphaneTakip.AI
                 .ToList();
         }
 
-        /// <summary>
-        /// Hibrit puan = 0,5 × Matrix Factorization puanı + 0,3 × üyenin kategori eğilimi + 0,2 × popülerlik.
-        /// Her bileşen aday kitaplar içinde 0–1 aralığına ölçeklenir. Ağırlıklar eğitimden önce sabitlenmiştir;
-        /// başarı, ayrılan test kitapları üzerinde üç yöntem için ayrı ayrı raporlanır.
-        /// </summary>
         private Dictionary<int, float> HibritPuanlar(int uyeId, IReadOnlyList<int> adaylar, IEnumerable<int> okunanKitaplar,
             IReadOnlyDictionary<int, string> kitapKategori, IReadOnlyDictionary<int, int> populerlik)
         {
