@@ -3,6 +3,8 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraPrintingLinks;
 using KutuphaneTakip.Business;
 using KutuphaneTakip.Entities.Enumlar;
 using KutuphaneTakip.UI.Moduller;
@@ -93,7 +95,7 @@ namespace KutuphaneTakip.UI.Formlar
             SimgeAta(btnOnizleme, "Preview");
             btnExcel.ItemClick += (s, e) => DisaAktar("xlsx");
             btnPdf.ItemClick += (s, e) => DisaAktar("pdf");
-            btnOnizleme.ItemClick += (s, e) => aktifModul?.AnaIzgara?.ShowRibbonPrintPreview();
+            btnOnizleme.ItemClick += (s, e) => YazdirmaOnizleme();
             grpDisaAktar.ItemLinks.AddRange(new BarItem[] { btnExcel, btnPdf, btnOnizleme });
 
             var grpGorunum = new RibbonPageGroup("Görünüm");
@@ -211,7 +213,11 @@ namespace KutuphaneTakip.UI.Formlar
                 if (tur == "xlsx")
                     izgara.ExportToXlsx(dialog.FileName);
                 else
-                    izgara.ExportToPdf(dialog.FileName);
+                {
+                    using PrintableComponentLink link = RaporBaglantisi(izgara);
+                    link.ExportToPdf(dialog.FileName);
+                    link.PrintingSystem.Dispose();
+                }
                 if (Mesaj.Onay(this, "Dosya kaydedildi. Şimdi açılsın mı?"))
                     System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true });
             }
@@ -219,6 +225,34 @@ namespace KutuphaneTakip.UI.Formlar
             {
                 Mesaj.Hata(this, "Dosya kaydedilemedi: " + ex.Message);
             }
+        }
+
+        private PrintableComponentLink RaporBaglantisi(GridControl izgara)
+        {
+            if (izgara.MainView is DevExpress.XtraGrid.Views.Grid.GridView gorunum)
+                gorunum.OptionsPrint.AutoWidth = true;
+
+            var ust = new PageHeaderArea { LineAlignment = BrickAlignment.Near };
+            ust.Content.AddRange(new[] { $"Kütüphane Takip Sistemi — {aktifModul!.Baslik}", "", DateTime.Now.ToString("dd.MM.yyyy HH:mm") });
+            var alt = new PageFooterArea { LineAlignment = BrickAlignment.Far };
+            alt.Content.AddRange(new[] { "", "", "Sayfa [Page #] / [Pages #]" });
+
+            var link = new PrintableComponentLink(new PrintingSystem())
+            {
+                Component = izgara,
+                Landscape = true,
+                PageHeaderFooter = new PageHeaderFooter(ust, alt)
+            };
+            link.CreateDocument();
+            return link;
+        }
+
+        private void YazdirmaOnizleme()
+        {
+            GridControl? izgara = aktifModul?.AnaIzgara;
+            if (izgara == null)
+                return;
+            RaporBaglantisi(izgara).ShowRibbonPreview(DevExpress.LookAndFeel.UserLookAndFeel.Default);
         }
 
         private void ParolaDegistir()
