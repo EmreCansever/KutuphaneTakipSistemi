@@ -30,7 +30,7 @@ yöneten; **DevExpress** arayüzlü, **SQLite + Entity Framework Core** veritaba
 | **Ödünç İşlemleri** | Kural kontrollü ödünç verme, cezalı iade, bir kez süre uzatma, aktif/gecikmiş/tümü filtresi, durum renklendirme |
 | **Tanımlar** | Kategori, yazar, yayınevi CRUD (generic sekme ve form); kullanımdaki kayıt silinemez, tekrar eden ad engellenir |
 | **Yapay Zekâ** | Üyeye kişisel kitap önerisi, aktif ödünçler için gecikme riski listesi, model başarı ölçütleri, yeniden eğitme |
-| **Raporlama** | Her listeyi **Excel (.xlsx)** veya **PDF** olarak dışa aktarma, yazdırma önizleme |
+| **Raporlama** | Her listeyi **Excel (.xlsx)** veya **PDF** (yatay sayfa, başlık, tarih, sayfa numarası) olarak dışa aktarma, yazdırma önizleme |
 | **Görünüm** | DevExpress tema (skin) seçimi, yüksek DPI ekran desteği |
 
 ### Ödünç kuralları (üyelik türüne göre — çok biçimlilik)
@@ -57,6 +57,23 @@ bir kopyası zaten elinde olan üyeye ödünç verilmez; form bu durumları seç
 | Git + GitHub | | Sürüm kontrolü (adım adım commit geçmişi) |
 
 ## Kurulum ve Çalıştırma
+
+### Kurulum dosyası ile (setup .exe)
+
+`KutuphaneTakip_Kurulum_1.0.0.exe` .NET 10 çalışma zamanını içinde barındırır (self-contained, win-x64); ayrıca .NET,
+veritabanı sunucusu veya DevExpress kurmak gerekmez ve yönetici yetkisi istemez. Sihirbaz uygulamayı
+`%LocalAppData%\Programs\KutuphaneTakip` klasörüne kurar, masaüstü ve Başlat menüsü kısayolu ekler; Ayarlar → Uygulamalar
+listesinden kaldırılabilir. Adımlar ekran görüntüleriyle [proje raporunun](docs/rapor/KutuphaneTakipSistemi_Proje_Raporu.pdf)
+5. bölümündedir.
+
+Kurulum dosyası DevExpress **deneme** sürümüyle derlendiği için repoya eklenmemiştir (deneme lisansı yeniden dağıtıma
+izin vermez, dosya ayrıca 100 MB'tan büyüktür). Yeniden üretmek için:
+
+1. Visual Studio'da *KutuphaneTakip.UI → Yayımla →* **Kurulum** profili (`Properties/PublishProfiles/Kurulum.pubxml`,
+   Release, win-x64, self-contained → `bin/Yayin`).
+2. `makensis Kurulum/KutuphaneTakip.nsi` (NSIS 3) → `Kurulum/KutuphaneTakip_Kurulum_1.0.0.exe`
+
+### Kaynak koddan
 
 1. **Visual Studio 2026** (veya 2022 17.14+) ve **.NET 10 SDK** kurulu olmalıdır ("Masaüstü geliştirme" iş yükü).
 2. **DevExpress WinForms** kurulu olmalıdır. Ücretsiz 30 günlük deneme için:
@@ -191,6 +208,19 @@ Aynı diyagramın resmi: [docs/diyagramlar/er.png](docs/diyagramlar/er.png)
 | **Tasarım kalıpları** | Repository, Fabrika (`OduncPolitikasiFabrikasi`), Strateji (ödünç politikaları), Kompozisyon kökü (`KutuphaneUygulamasi`) |
 
 ![Sınıf diyagramı — depolar, yapay zekâ ve arayüz](docs/diyagramlar/siniflar_2_depo_yz_arayuz.png)
+
+### UML diyagramları
+
+| Kullanım durumu (use-case) | Ödünç verme — aktivite |
+|---|---|
+| ![Use-case](docs/diyagramlar/usecase.png) | ![Aktivite](docs/diyagramlar/aktivite.png) |
+
+| Ödünç verme — sıralama (sequence) | Etkileşim genel bakış |
+|---|---|
+| ![Sequence](docs/diyagramlar/sira.png) | ![Etkileşim](docs/diyagramlar/etkilesim.png) |
+
+Geliştirme takvimi (Gantt): [docs/diyagramlar/gantt.png](docs/diyagramlar/gantt.png) ·
+Proje raporu: [PDF](docs/rapor/KutuphaneTakipSistemi_Proje_Raporu.pdf) / [Word](docs/rapor/KutuphaneTakipSistemi_Proje_Raporu.docx)
 
 ## Yapay Zekâ Özellikleri (ML.NET)
 
