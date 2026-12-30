@@ -35,3 +35,5 @@ appsettings.*.local.json
 DevExpress_License.txt
 
 Modeller/*.zip
+
+*.exe
