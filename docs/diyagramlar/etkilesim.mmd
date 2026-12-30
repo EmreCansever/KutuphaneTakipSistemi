@@ -1,0 +1,33 @@
+%%{init: {"flowchart":{"defaultRenderer":"elk"}}}%%
+flowchart TD
+    B((Başla)) --> SD1
+    subgraph SD1["sd Giriş"]
+      g1[Kullanıcı adı ve parola] --> g2{Doğru mu?}
+      g2 -- Hayır, en fazla 5 deneme --> g1
+    end
+    SD1 -- Evet --> SD2
+    subgraph SD2["sd Ana form ve gösterge paneli"]
+      a1[Özet kartları ve grafikler yüklenir]
+    end
+    SD2 --> K{Seçilen modül}
+    K -- Kitaplar / Üyeler / Tanımlar --> SD3
+    K -- Ödünç İşlemleri --> SD4
+    K -- Yapay Zekâ --> SD5
+    subgraph SD3["sd Kayıt işlemleri (CRUD)"]
+      c1[Yeni / Düzenle / Sil] --> c2[Doğrulama] --> c3[Kaydet]
+    end
+    subgraph SD4["sd Ödünç ver / İade al / Süre uzat"]
+      o1[Kural kontrolü] --> o2[Kayıt ve ceza hesabı] --> o3[Risk tahmini]
+    end
+    subgraph SD5["sd Yapay zekâ"]
+      y1[Model yükle veya eğit] --> y2[Öneri / risk listesi / ölçütler]
+    end
+    SD3 --> SD6
+    SD4 --> SD6
+    SD5 --> SD6
+    subgraph SD6["sd Dışa aktarma (isteğe bağlı)"]
+      d1[Excel veya PDF raporu]
+    end
+    SD6 --> C{Devam?}
+    C -- Evet --> K
+    C -- Hayır --> E((Çıkış))

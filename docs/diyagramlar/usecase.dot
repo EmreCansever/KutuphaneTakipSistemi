@@ -1,0 +1,24 @@
+digraph UC {
+  rankdir=LR; graph [fontname="Arial", fontsize=14, nodesep=0.22, ranksep=1.0, pad=0.3, newrank=true];
+  node [fontname="Arial", fontsize=12]; edge [arrowhead=none, color="#444444", fontname="Arial", fontsize=10];
+  yon [shape=none, label=<<table border="0" cellspacing="0"><tr><td><font point-size="30">&#9786;</font></td></tr><tr><td>Yönetici</td></tr></table>>];
+  gor [shape=none, label=<<table border="0" cellspacing="0"><tr><td><font point-size="30">&#9786;</font></td></tr><tr><td>Görevli</td></tr></table>>];
+  per [shape=none, label=<<table border="0" cellspacing="0"><tr><td><font point-size="38">&#9786;</font></td></tr><tr><td><b>Personel</b></td></tr></table>>];
+  yz  [shape=none, label=<<table border="0" cellspacing="0"><tr><td><font point-size="34">&#9881;</font></td></tr><tr><td><b>ML.NET modelleri</b><br/>(sistem aktörü)</td></tr></table>>];
+  yon -> per [arrowhead=empty]; gor -> per [arrowhead=empty];
+  subgraph cluster_s { label=<<b>Kütüphane Takip Sistemi</b>>; style=rounded; color="#555555"; margin=16;
+    node [shape=ellipse, style=filled, fillcolor="#f2f2f2", color="#666666"];
+    giris [label="Sisteme giriş yap"]; parola [label="Parola değiştir"];
+    panel [label="Gösterge panelini görüntüle"];
+    kitap [label="Kitap / kopya yönet"]; uye [label="Üye yönet"]; tanim [label="Kategori, yazar,\nyayınevi tanımla"];
+    odunc [label="Ödünç ver"]; iade [label="İade al"]; uzat [label="Süre uzat"];
+    oneri [label="Kitap önerisi al"]; risk [label="Gecikme riskini gör"]; egit [label="Modelleri yeniden eğit"];
+    rapor [label="Excel / PDF raporu al"];
+    kural [label="Ödünç kurallarını\nkontrol et"]; ceza [label="Gecikme cezası hesapla"];
+  }
+  per -> {giris parola panel kitap uye tanim odunc iade uzat oneri risk egit rapor};
+  {oneri risk egit} -> yz;
+  edge [style=dashed, arrowhead=vee];
+  odunc -> kural [label="«include»"]; uzat -> kural [label="«include»"]; iade -> ceza [label="«include»"];
+  risk -> odunc [label="«extend»", constraint=false];
+}

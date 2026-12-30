@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor G as Görevli
+    participant F as OduncVerForm
+    participant S as OduncServisi
+    participant P as OduncPolitikasiFabrikasi
+    participant R as OduncRepository
+    participant DB as SQLite (EF Core)
+    participant M as OduncModulu
+    participant Y as YapayZekaYoneticisi
+    G->>F: Üye ve kitap seçer
+    F->>S: OduncVerilebilirMi(kitapId, uyeId)
+    S->>P: Getir(uye.UyelikTuru)
+    P-->>S: IOduncPolitikasi (ör. OgrenciPolitikasi)
+    S-->>F: Sorun listesi (boş)
+    F-->>G: Yeşil onay + son teslim tarihi
+    G->>F: "Ödünç Ver"
+    F->>S: OduncVer(kitapId, uyeId, personelId)
+    S->>R: Ekle(odunc)
+    R->>DB: INSERT Oduncler + SaveChanges
+    DB-->>R: Yeni kayıt Id
+    R-->>S: Tamam
+    S-->>F: Odunc
+    F-->>M: DialogResult.OK, OlusanOduncId
+    M->>Y: RiskTahmini(oduncId)
+    Y-->>M: Risk seviyesi, olasılık, etkenler
+    M-->>G: "Kitap ödünç verildi" + risk bilgisi

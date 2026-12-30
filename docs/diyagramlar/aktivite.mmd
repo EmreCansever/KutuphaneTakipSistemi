@@ -1,0 +1,21 @@
+flowchart TD
+    B((Başla)) --> A1[Görevli 'Ödünç Ver' formunu açar]
+    A1 --> A2[Üyeyi arayıp seçer]
+    A2 --> A3[Kitabı arayıp seçer]
+    A3 --> A4[Sistem üyelik türüne uygun<br/>ödünç politikasını alır]
+    A4 --> A5[Kurallar kontrol edilir:<br/>üye aktif mi, gecikmiş kitabı var mı,<br/>kitap sınırı doldu mu, kitap rafta var mı]
+    A5 --> K{Kural ihlali var mı?}
+    K -- Evet --> U[Nedenler kırmızı yazıyla gösterilir,<br/>Ödünç Ver butonu kapalı kalır]
+    U --> S{Başka üye/kitap<br/>seçilecek mi?}
+    S -- Evet --> A2
+    S -- Hayır --> V[Vazgeç]
+    V --> E((Bitiş))
+    K -- Hayır --> G[Yeşil onay ve son teslim tarihi gösterilir]
+    G --> O[Görevli 'Ödünç Ver'e basar]
+    O --> D[Ödünç kaydı veritabanına eklenir<br/>SonTeslim = bugün + politika süresi]
+    D --> M{Gecikme modeli hazır mı?}
+    M -- Evet --> R[Yapay zekâ gecikme riski ve etkenleri<br/>bilgi mesajında gösterilir]
+    M -- Hayır --> N[Yalnızca 'Kitap ödünç verildi' mesajı]
+    R --> L[Ödünç listesi yenilenir]
+    N --> L
+    L --> E
